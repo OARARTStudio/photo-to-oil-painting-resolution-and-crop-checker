@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+title: "Photo-to-Oil Painting Resolution & Canvas Wrap Crop Checker (100% Browser-Local Privacy Tool)"
+message: "If you reference this browser-local resolution checker, 1.5-inch gallery wrap crop visualizer, or canvas aspect-ratio dataset in a photography guide, art workshop, or LibGuide, please cite it using this metadata."
+type: software
+authors:
+  - name: "OARART Studio"
+    website: "https://oarart.com/"
+    city: "Shenzhen"
+    country: "CN"
+repository-code: "https://github.com/OARARTStudio/photo-to-oil-painting-resolution-and-crop-checker"
+url: "https://oarartstudio.github.io/photo-to-oil-painting-resolution-and-crop-checker/"
+abstract: "Open-licensed (CC BY 4.0), 100% browser-local HTML5 Canvas diagnostic tool with zero image uploads that evaluates photograph pixel density against standard oil painting canvas formats (16x20 in through 48x72 in) and previews 1.5-inch gallery-wrap edge bleed versus zero-crop solid wood floating frames."
+keywords:
+  - "oil painting"
+  - "photo resolution"
+  - "canvas aspect ratio"
+  - "gallery wrap crop"
+  - "browser-local privacy tool"
+  - "open dataset"
+license: CC-BY-4.0
+version: "1.0.0"
+date-released: "2026-12-09"

@@ -1,0 +1,1341 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Photo-to-Oil Painting Resolution &amp; Gallery-Wrap Crop Checker — OARART Studio</title>
+  <meta name="description" content="100% browser-local photo resolution, aspect-ratio crop, and 1.5-inch gallery-wrap bleed checker for custom hand-painted oil paintings. Zero server uploads — your photos stay on your device.">
+  <link rel="canonical" href="https://oarartstudio.github.io/photo-to-oil-painting-resolution-and-crop-checker/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="OARART Studio Open Planning Tools">
+  <meta property="og:title" content="Photo-to-Oil Painting Resolution &amp; Gallery-Wrap Crop Checker (Zero Uploads)">
+  <meta property="og:description" content="Preview how any portrait, pet, or house photo crops onto 16x20 to 40x60 inch oil canvases, visualize 1.5-inch gallery-wrap fold bleed, and grade reference clarity 100% locally in your browser.">
+  <meta property="og:url" content="https://oarartstudio.github.io/photo-to-oil-painting-resolution-and-crop-checker/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Photo-to-Oil Painting Resolution &amp; Crop Checker — OARART Studio">
+  <meta name="twitter:description" content="100% browser-local photo clarity, aspect-ratio crop, and 1.5-inch gallery-wrap bleed checker for custom hand-painted oil paintings.">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "@id": "https://oarartstudio.github.io/photo-to-oil-painting-resolution-and-crop-checker/#app",
+        "name": "Photo-to-Oil Painting Resolution, Aspect Ratio & Gallery-Wrap Crop Checker",
+        "url": "https://oarartstudio.github.io/photo-to-oil-painting-resolution-and-crop-checker/",
+        "description": "100% browser-local HTML5 Canvas tool for checking whether a portrait, pet, or architecture photograph has adequate visual clarity, matching canvas aspect ratio, and safe 1.5-inch gallery-wrap edge bleed for a custom hand-painted oil painting.",
+        "applicationCategory": "DesignApplication",
+        "operatingSystem": "Any",
+        "isAccessibleForFree": true,
+        "inLanguage": "en-US",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "publisher": {
+          "@id": "https://oarart.com/#organization"
+        }
+      },
+      {
+        "@type": "Dataset",
+        "@id": "https://oarartstudio.github.io/photo-to-oil-painting-resolution-and-crop-checker/#dataset",
+        "name": "Custom Oil Painting Canvas Aspect Ratios & Photo Resolution Reference",
+        "description": "Open CC BY 4.0 reference mapping standard oil painting canvas sizes (16x20 in through 40x60 in) to native smartphone/DSLR aspect ratios, studio painter resolution thresholds, and 1.5-inch gallery-wrap face area ratios.",
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "url": "https://oarartstudio.github.io/photo-to-oil-painting-resolution-and-crop-checker/",
+        "creator": {
+          "@id": "https://oarart.com/#organization"
+        },
+        "distribution": [
+          {
+            "@type": "DataDownload",
+            "encodingFormat": "application/json",
+            "contentUrl": "https://oarartstudio.github.io/photo-to-oil-painting-resolution-and-crop-checker/data/oil-canvas-aspect-ratios.json"
+          },
+          {
+            "@type": "DataDownload",
+            "encodingFormat": "text/csv",
+            "contentUrl": "https://oarartstudio.github.io/photo-to-oil-painting-resolution-and-crop-checker/data/oil-canvas-aspect-ratios.csv"
+          }
+        ]
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://oarart.com/#organization",
+        "name": "OARART Studio",
+        "legalName": "Origin & Art Hong Kong Limited",
+        "url": "https://oarart.com/",
+        "email": "studio@oarart.com",
+        "telephone": "+1 408-218-8249",
+        "foundingDate": "2014",
+        "description": "Handcrafted Original Art Gallery founded in 2014 (225+ original designs across 445 catalog works) creating 100% handmade oil paintings from photo (14-21 business days), plaster-style 3D mineral acrylic reliefs (< 1 cm depth), and bespoke trade commissions with daylight proof approval and free worldwide plywood-crated DDP delivery.",
+        "sameAs": [
+          "https://github.com/OARARTStudio",
+          "https://medium.com/@oarartstudio",
+          "https://www.trustpilot.com/review/oarart.com",
+          "https://www.archilovers.com/oarart-studio/",
+          "https://www.pinterest.com/oarart2030/",
+          "https://www.youtube.com/@OARART-com"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://oarartstudio.github.io/photo-to-oil-painting-resolution-and-crop-checker/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does a custom hand-painted oil painting require 300 DPI like a canvas print?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Machine-printed canvases blur below 150 to 300 DPI because pixels are transferred directly onto fabric. A human oil painter paints brushwork from visual reference, so eye clarity, lighting, and natural focus matter far more than raw print DPI. A clean, uncropped smartphone photo (1200+ px on the short edge) paints crisply even at 30 x 40 inches."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which oil canvas size matches an iPhone or Android photo without awkward cropping?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Most smartphones shoot natively at a 4:3 (or vertical 3:4) aspect ratio, which matches 30 x 40 inch and 36 x 48 inch canvases with 0% aspect cropping. Full-frame DSLR and mirrorless cameras shoot at 3:2 (2:3), matching 24 x 36 inch and 40 x 60 inch canvases cleanly."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How much of my photo folds over the sides with a 1.5-inch gallery wrap?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A 1.5-inch stretcher bar folds 1.5 inches of painted canvas onto all four side edges. On a 16 x 20 inch canvas, folding the photo itself consumes nearly 29% of the surface area and can wrap ears, paws, or rooflines around the edge. Choose either a solid wood floating frame (0% front-face loss) or ask the painter to extend the background onto the 1.5-inch sides."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are my family or pet photos uploaded to a server when using this checker?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Never. This tool runs 100% locally in your web browser using the HTML5 FileReader and Canvas APIs. No image bytes, EXIF metadata, or file names are transmitted over the network."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #FFFFFF;
+      --surface: #F4F4F2;
+      --card: #FFFFFF;
+      --ink: #181817;
+      --muted: #575754;
+      --border: #E2E2DE;
+      --accent: #6E563B;
+      --accent-dark: #58442E;
+      --accent-soft: #F7F6F4;
+      --ok-bg: #EEF5F0;
+      --ok-ink: #1F5B35;
+      --warn-bg: #FCF4E7;
+      --warn-ink: #7A4A0B;
+      --danger-bg: #FCEEEB;
+      --danger-ink: #8C2A1E;
+      --radius: 8px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.58;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+    }
+    .top-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-size: 13px;
+      margin-bottom: 18px;
+    }
+    .top-nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .top-nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .top-nav a:hover {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+    header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 22px;
+      margin-bottom: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+    }
+    .eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    h1 {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 400;
+      font-size: clamp(26px, 3.6vw, 38px);
+      line-height: 1.16;
+      letter-spacing: -0.01em;
+    }
+    .subtitle {
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: 15px;
+      max-width: 680px;
+    }
+    .privacy-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--ok-bg);
+      color: var(--ok-ink);
+      border: 1px solid #C9DFCF;
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: minmax(300px, 380px) 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+    @media (max-width: 880px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+    .panel h2 {
+      margin: 0 0 14px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 400;
+      font-size: 21px;
+    }
+    .dropzone {
+      border: 2px dashed #CFCBC2;
+      background: #FAF9F7;
+      border-radius: 8px;
+      padding: 18px 16px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+      margin-bottom: 14px;
+    }
+    .dropzone:hover,
+    .dropzone.dragover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .dropzone strong {
+      display: block;
+      font-size: 14px;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+    .dropzone span {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .dropzone input[type="file"] {
+      display: none;
+    }
+    .demo-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .demo-row button,
+    .seg-row button {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      border-radius: 6px;
+      padding: 8px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .demo-row button:hover,
+    .demo-row button.active,
+    .seg-row button:hover,
+    .seg-row button.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+    }
+    .seg-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .field { margin-bottom: 16px; }
+    .field:last-child { margin-bottom: 0; }
+    label {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--ink);
+    }
+    label span.val {
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+    select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      background: #FFFFFF;
+      color: var(--ink);
+      font-size: 14px;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      margin-top: 4px;
+    }
+    .canvas-stage {
+      background: #F2F0EC;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+    #previewCanvas {
+      max-width: 100%;
+      height: auto;
+      border-radius: 3px;
+      box-shadow: 0 8px 24px rgba(24, 24, 23, 0.12);
+      background: #FFFFFF;
+    }
+    .stage-legend {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 16px;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 12px;
+    }
+    .legend-dot {
+      display: inline-block;
+      width: 11px;
+      height: 11px;
+      border-radius: 2px;
+      vertical-align: middle;
+      margin-right: 5px;
+    }
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 560px) {
+      .metrics { grid-template-columns: 1fr; }
+    }
+    .metric {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 14px 16px;
+    }
+    .metric-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .metric-value {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 21px;
+      color: var(--ink);
+      line-height: 1.2;
+      font-variant-numeric: tabular-nums;
+    }
+    .metric-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+    .alert {
+      border-radius: 7px;
+      padding: 14px 16px;
+      font-size: 13px;
+      margin-bottom: 16px;
+      border: 1px solid transparent;
+    }
+    .alert.ok {
+      background: var(--ok-bg);
+      color: var(--ok-ink);
+      border-color: #C9DFCF;
+    }
+    .alert.warn {
+      background: var(--warn-bg);
+      color: var(--warn-ink);
+      border-color: #EBD4AE;
+    }
+    .alert.danger {
+      background: var(--danger-bg);
+      color: var(--danger-ink);
+      border-color: #EAC4BC;
+    }
+    .alert strong { display: block; margin-bottom: 3px; font-size: 14px; }
+    .spec-list {
+      margin: 0 0 18px;
+      padding: 0;
+      list-style: none;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      overflow: hidden;
+    }
+    .spec-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 11px 15px;
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+    }
+    .spec-list li:last-child { border-bottom: 0; }
+    .spec-key {
+      color: var(--muted);
+      font-weight: 600;
+      flex: 0 0 175px;
+    }
+    .spec-val {
+      color: var(--ink);
+      text-align: right;
+      flex: 1;
+    }
+    @media (max-width: 560px) {
+      .spec-list li { flex-direction: column; gap: 3px; }
+      .spec-key { flex: none; }
+      .spec-val { text-align: left; }
+    }
+    .cta-strip {
+      background: var(--accent-soft);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 18px 20px;
+      margin-top: 16px;
+    }
+    .cta-lead {
+      margin: 0 0 12px;
+      font-size: 14px;
+      color: var(--ink);
+    }
+    .cta-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+    .btn {
+      display: inline-block;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 10px 16px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+    .btn-primary:hover { background: var(--accent-dark); }
+    .btn-secondary {
+      background: #FFFFFF;
+      color: var(--ink);
+      border-color: var(--border);
+    }
+    .btn-secondary:hover { border-color: var(--accent); color: var(--accent-dark); }
+    .text-link {
+      color: var(--accent-dark);
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    section.block { margin-top: 40px; }
+    section.block h2 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 400;
+      font-size: 24px;
+      margin: 0 0 10px;
+    }
+    section.block p.lead {
+      margin: 0 0 16px;
+      color: var(--muted);
+      font-size: 14px;
+      max-width: 780px;
+    }
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+      background: #FFFFFF;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    th, td {
+      padding: 12px 16px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      background: var(--surface);
+      font-weight: 600;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+    tr:last-child td { border-bottom: 0; }
+    .faq-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    @media (max-width: 760px) {
+      .faq-grid { grid-template-columns: 1fr; }
+    }
+    .faq-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      background: #FFFFFF;
+    }
+    .faq-card h3 {
+      margin: 0 0 8px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 400;
+      font-size: 17px;
+      line-height: 1.3;
+    }
+    .faq-card p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    @media (max-width: 700px) {
+      .tools-grid { grid-template-columns: 1fr; }
+    }
+    .tool-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      background: var(--surface);
+      text-decoration: none;
+      color: var(--ink);
+      display: block;
+    }
+    .tool-card:hover { border-color: var(--accent); }
+    .tool-card strong {
+      display: block;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 17px;
+      font-weight: 400;
+      margin-bottom: 6px;
+      color: var(--ink);
+    }
+    .tool-card span {
+      font-size: 13px;
+      color: var(--muted);
+      display: block;
+    }
+    footer {
+      margin-top: 48px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    footer a { color: var(--accent-dark); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="top-nav" aria-label="Open Tool Suite Navigation">
+      <div class="top-nav-links">
+        <a href="https://oarartstudio.github.io/wall-art-sizing-and-lighting-spec/">Sizing &amp; Lighting Hub</a>
+        <a href="https://oarartstudio.github.io/wall-art-sizing-and-lighting-spec/calculator/">Size Calculator</a>
+        <a href="https://oarartstudio.github.io/heavy-wall-art-mounting-and-load-calculator/">Heavy Mounting &amp; Load Calculator</a>
+      </div>
+      <div class="top-nav-links">
+        <a href="https://github.com/OARARTStudio/photo-to-oil-painting-resolution-and-crop-checker">GitHub Repo</a>
+        <a href="./data/oil-canvas-aspect-ratios.json">JSON Data (CC BY 4.0)</a>
+        <a href="./data/oil-canvas-aspect-ratios.csv">CSV Data</a>
+      </div>
+    </nav>
+
+    <header>
+      <div>
+        <div class="eyebrow">OARART Studio · Privacy-First Canvas Checker (MIT / CC BY 4.0)</div>
+        <h1>Photo-to-Oil Painting Resolution &amp; Crop Checker</h1>
+        <p class="subtitle">Test any personal portrait, pet photo, or home photograph against standard hand-painted oil canvas proportions (16×20 to 40×60 in) and preview exact 1.5-inch gallery-wrap edge bleed—100% locally in your browser.</p>
+      </div>
+      <div class="privacy-pill" role="status">100% Browser-Local · Zero Server Uploads</div>
+    </header>
+
+    <main class="grid">
+      <section class="panel" aria-label="Photo and canvas controls">
+        <h2>1. Load Photo &amp; Canvas Settings</h2>
+
+        <label class="dropzone" id="dropzone" for="fileInput">
+          <strong>Click to select a photo or drag &amp; drop here</strong>
+          <span>JPG, PNG, or WebP · Processed strictly inside browser memory</span>
+          <input type="file" id="fileInput" accept="image/*">
+        </label>
+
+        <div class="demo-row" role="group" aria-label="Built-in sample photos">
+          <button type="button" data-demo="portrait" class="active">Portrait Demo (3:4)</button>
+          <button type="button" data-demo="pet">Pet Demo (3:2)</button>
+          <button type="button" data-demo="house">House Demo (16:9)</button>
+        </div>
+
+        <div class="field">
+          <label for="subjectType">Commission Subject</label>
+          <select id="subjectType">
+            <option value="portrait" selected>Portrait / Couple / Wedding Moment</option>
+            <option value="pet">Beloved Pet Portrait (Dog / Cat / Horse)</option>
+            <option value="house">Family Home / Architecture Portrait</option>
+            <option value="family">Multi-Photo Family Composite</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="canvasSize">Target Oil Canvas Size</label>
+          <select id="canvasSize">
+            <option value="16x20">16 × 20 in (41 × 51 cm · 4:5 Ratio)</option>
+            <option value="24x36">24 × 36 in (61 × 91 cm · 2:3 Ratio)</option>
+            <option value="30x40" selected>30 × 40 in (76 × 102 cm · 3:4 Ratio)</option>
+            <option value="36x48">36 × 48 in (91 × 122 cm · 3:4 Ratio)</option>
+            <option value="40x60">40 × 60 in (102 × 152 cm · 2:3 Ratio)</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>Canvas Orientation</label>
+          <div class="seg-row" role="group" aria-label="Canvas orientation">
+            <button type="button" id="orientPortrait" class="active">Portrait (Vertical)</button>
+            <button type="button" id="orientLandscape">Landscape (Horizontal)</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Edge &amp; Framing Presentation</label>
+          <div class="seg-row" role="group" aria-label="Framing presentation">
+            <button type="button" id="edgeWrap" class="active">1.5 in Gallery Wrap</button>
+            <button type="button" id="edgeFloat">Solid Wood Float Frame</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="cropOffset">Crop Framing Position <span class="val" id="cropOffsetVal">Center (0%)</span></label>
+          <input type="range" id="cropOffset" min="-100" max="100" step="2" value="0">
+        </div>
+      </section>
+
+      <section class="panel" aria-label="Interactive crop preview and painter clarity diagnostics">
+        <h2>2. Live Crop, Edge-Bleed &amp; Clarity Preview</h2>
+
+        <div class="canvas-stage">
+          <canvas id="previewCanvas" width="540" height="440" aria-label="Live preview of cropped photo and 1.5 inch gallery-wrap fold zone"></canvas>
+          <div class="stage-legend" id="stageLegend">
+            <span><i class="legend-dot" style="background:#FFFFFF;border:1px solid #6E563B;"></i>Visible Front Face</span>
+            <span id="legendFold"><i class="legend-dot" style="background:rgba(140,42,30,0.28);border:1px dashed #8C2A1E;"></i>1.5 in Side Fold Danger Zone</span>
+          </div>
+        </div>
+
+        <div class="metrics">
+          <div class="metric">
+            <div class="metric-label">Painter Reference Clarity</div>
+            <div class="metric-value" id="outGrade">—</div>
+            <div class="metric-sub" id="outPixels">—</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label">Aspect-Ratio Crop Trim</div>
+            <div class="metric-value" id="outCropLoss">—</div>
+            <div class="metric-sub" id="outBestSize">—</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label">Edge Fold Impact</div>
+            <div class="metric-value" id="outWrapImpact">—</div>
+            <div class="metric-sub" id="outWrapSub">—</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label">All-Inclusive Oil Estimate</div>
+            <div class="metric-value" id="outPrice">—</div>
+            <div class="metric-sub">Framed + Daylight Proof + Plywood Crate DDP</div>
+          </div>
+        </div>
+
+        <div id="diagBanner" class="alert ok" role="status">
+          <strong id="diagTitle">Ready to check your photo</strong>
+          <span id="diagBody">Loading preview...</span>
+        </div>
+
+        <ul class="spec-list">
+          <li>
+            <span class="spec-key">Source Dimensions</span>
+            <span class="spec-val" id="specSource">—</span>
+          </li>
+          <li>
+            <span class="spec-key">Target Canvas &amp; Ratio</span>
+            <span class="spec-val" id="specCanvas">—</span>
+          </li>
+          <li>
+            <span class="spec-key">Recommended Framing Edge</span>
+            <span class="spec-val" id="specEdge">—</span>
+          </li>
+          <li>
+            <span class="spec-key">Studio Lead Time &amp; Proof</span>
+            <span class="spec-val">14–21 business days (layered oil + drying) · Natural daylight photo/video proof with up to 2 complimentary revisions · 5–10 business days free crated DDP transit</span>
+          </li>
+        </ul>
+
+        <div class="cta-strip">
+          <p class="cta-lead" id="ctaLead">Ready to turn this photograph into a 100% hand-painted heirloom oil painting on archival cotton canvas?</p>
+          <div class="cta-actions">
+            <a id="ctaPrimary" class="btn btn-primary" href="https://oarart.com/custom-oil-painting-from-photo/?utm_source=github&amp;utm_medium=photo-checker&amp;utm_campaign=oarart-tools&amp;utm_content=portrait" target="_blank" rel="noopener">Commission This Size at OARART Studio &rarr;</a>
+            <a class="btn btn-secondary" href="https://oarart.com/custom-family-portrait-from-multiple-photos/?utm_source=github&amp;utm_medium=photo-checker&amp;utm_campaign=oarart-tools&amp;utm_content=multi-photo" target="_blank" rel="noopener">Combine Multiple Photos &rarr;</a>
+            <a class="text-link" href="https://oarart.com/trade/?utm_source=github&amp;utm_medium=photo-checker&amp;utm_campaign=oarart-tools&amp;utm_content=trade" target="_blank" rel="noopener">Designer Trade Desk &rarr;</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <section class="block" aria-labelledby="ratios-heading">
+      <h2 id="ratios-heading">Oil Canvas Aspect Ratios &amp; Transparent All-Inclusive Pricing Reference</h2>
+      <p class="lead">Every custom oil painting at OARART Studio is 100% painted by hand with artist-grade oil pigments on stretched cotton canvas (never printed or filtered). All prices include solid wood floating frame or gallery wrap, daylight studio photo/video approval with up to 2 complimentary revision rounds, custom export plywood crating, and free worldwide DDP shipping (duties prepaid, signature required).</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Canvas Size</th>
+              <th>Aspect Ratio</th>
+              <th>Zero-Crop Photo Match</th>
+              <th>Min / Ideal Short Edge</th>
+              <th>1.5 in Wrap Face Area</th>
+              <th>All-Inclusive Studio Pricing</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>16 × 20 in</strong> (41 × 51 cm)</td>
+              <td>4:5</td>
+              <td>Portrait 4:5 crops &amp; headshots</td>
+              <td>900 px / 1500+ px</td>
+              <td>71.2% visible face</td>
+              <td>From <strong>$640</strong> ($780–$940 complex)</td>
+            </tr>
+            <tr>
+              <td><strong>24 × 36 in</strong> (61 × 91 cm)</td>
+              <td>2:3</td>
+              <td>DSLR / mirrorless 3:2 photos</td>
+              <td>1100 px / 1800+ px</td>
+              <td>80.5% visible face</td>
+              <td>From <strong>$880</strong> ($1,080–$1,380 complex)</td>
+            </tr>
+            <tr>
+              <td><strong>30 × 40 in</strong> (76 × 102 cm)</td>
+              <td>3:4</td>
+              <td>Native iPhone / Android 4:3</td>
+              <td>1200 px / 2000+ px</td>
+              <td>83.2% visible face</td>
+              <td>From <strong>$1,080</strong> ($1,280–$1,680 complex)</td>
+            </tr>
+            <tr>
+              <td><strong>36 × 48 in</strong> (91 × 122 cm)</td>
+              <td>3:4</td>
+              <td>Native smartphone 4:3 statement</td>
+              <td>1400 px / 2400+ px</td>
+              <td>85.9% visible face</td>
+              <td>From <strong>$1,380</strong> ($1,580–$2,180 complex)</td>
+            </tr>
+            <tr>
+              <td><strong>40 × 60 in+</strong> (102 × 152 cm+)</td>
+              <td>2:3</td>
+              <td>Estates, families &amp; landscapes</td>
+              <td>1600 px / 2600+ px</td>
+              <td>88.0% visible face</td>
+              <td>From <strong>$1,780+</strong> (+$120–$180 extra subject)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="block" aria-labelledby="faq-heading">
+      <h2 id="faq-heading">Frequently Asked Questions</h2>
+      <div class="faq-grid">
+        <article class="faq-card">
+          <h3>Why do hand-painted oil portraits forgive lower pixel counts than canvas prints?</h3>
+          <p>Canvas prints blow up digital pixels directly onto vinyl or fabric, making low-res photos look blocky. Oil painters interpret form, catchlights, skin tone, fur direction, and drapery by hand—so clear lighting and in-focus eyes matter far more than strict 300 DPI print specs.</p>
+        </article>
+        <article class="faq-card">
+          <h3>What if a beloved older family photo is blurry or low resolution?</h3>
+          <p>If your primary snapshot is under 900 px wide, send 1–2 extra close-up photos of the person's or pet's face (even from different days) so our studio painter can restore crisp facial likeness while keeping your preferred pose and setting.</p>
+        </article>
+        <article class="faq-card">
+          <h3>When should I pick a Solid Wood Floating Frame instead of a 1.5-inch Gallery Wrap?</h3>
+          <p>Whenever faces, pet ears, shoulders, or house rooflines sit close to the edges of the photograph—or on 16×20 in sizes where a 1.5-inch side wrap absorbs nearly 29% of image area. A floating frame preserves 100% of the front composition with a clean architectural shadow reveal.</p>
+        </article>
+        <article class="faq-card">
+          <h3>Can painters combine multiple separate photos into one oil painting?</h3>
+          <p>Yes. Our studio regularly unites people or pets from separate photographs into one balanced composition with unified lighting and brushwork, reviewed via natural daylight photos and video (with up to 2 complimentary refinement rounds) before crating and shipping.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="block" aria-labelledby="tools-heading">
+      <h2 id="tools-heading">Companion Open Planning Tools</h2>
+      <div class="tools-grid">
+        <a class="tool-card" href="https://oarartstudio.github.io/wall-art-sizing-and-lighting-spec/calculator/">
+          <strong>Wall Art Size, Proportion &amp; Lighting Calculator &rarr;</strong>
+          <span>Apply the 60%–75% sofa/bed proportion rule, calculate diptych/triptych spacing, and set 30-degree lighting offsets.</span>
+        </a>
+        <a class="tool-card" href="https://oarartstudio.github.io/heavy-wall-art-mounting-and-load-calculator/">
+          <strong>Heavy Wall Art Mounting &amp; Anchor Load Calculator &rarr;</strong>
+          <span>Compare uncrated hanging weight vs. export plywood crate gross weight, specify toggle bolts/studs, and verify elevator clearance.</span>
+        </a>
+      </div>
+    </section>
+
+    <footer>
+      <div>Published by <a href="https://oarart.com/">OARART Studio</a> (Handcrafted Original Art Gallery, est. 2014) · Studio: <a href="mailto:studio@oarart.com">studio@oarart.com</a> · Trade: <a href="mailto:trade@oarart.com">trade@oarart.com</a> · +1 408-218-8249</div>
+      <div>Code: MIT License · Datasets: CC BY 4.0 · 100% browser-local execution with zero uploads.</div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var SIZES = {
+        "16x20": { w: 16, h: 20, ratioLabel: "4:5", minPx: 900, idealPx: 1500, startUsd: 640, complex: "$780–$940" },
+        "24x36": { w: 24, h: 36, ratioLabel: "2:3", minPx: 1100, idealPx: 1800, startUsd: 880, complex: "$1,080–$1,380" },
+        "30x40": { w: 30, h: 40, ratioLabel: "3:4", minPx: 1200, idealPx: 2000, startUsd: 1080, complex: "$1,280–$1,680" },
+        "36x48": { w: 36, h: 48, ratioLabel: "3:4", minPx: 1400, idealPx: 2400, startUsd: 1380, complex: "$1,580–$2,180" },
+        "40x60": { w: 40, h: 60, ratioLabel: "2:3", minPx: 1600, idealPx: 2600, startUsd: 1780, complex: "$1,780+" }
+      };
+
+      var SUBJECT_ROUTES = {
+        portrait: {
+          url: "https://oarart.com/custom-oil-painting-from-photo/?utm_source=github&utm_medium=photo-checker&utm_campaign=oarart-tools&utm_content=portrait",
+          cta: "Commission Custom Oil Portrait"
+        },
+        pet: {
+          url: "https://oarart.com/custom-pet-portrait-oil-painting/?utm_source=github&utm_medium=photo-checker&utm_campaign=oarart-tools&utm_content=pet",
+          cta: "Commission Hand-Painted Pet Portrait"
+        },
+        house: {
+          url: "https://oarart.com/custom-house-portrait-oil-painting/?utm_source=github&utm_medium=photo-checker&utm_campaign=oarart-tools&utm_content=house",
+          cta: "Commission House Portrait Oil Painting"
+        },
+        family: {
+          url: "https://oarart.com/custom-family-portrait-from-multiple-photos/?utm_source=github&utm_medium=photo-checker&utm_campaign=oarart-tools&utm_content=family",
+          cta: "Commission Multi-Photo Family Portrait"
+        }
+      };
+
+      var state = {
+        img: null,
+        sourceName: "Built-in Portrait Demo",
+        origW: 1800,
+        origH: 2400,
+        orient: "portrait",
+        edge: "wrap",
+        offset: 0
+      };
+
+      var els = {
+        dropzone: document.getElementById("dropzone"),
+        fileInput: document.getElementById("fileInput"),
+        subjectType: document.getElementById("subjectType"),
+        canvasSize: document.getElementById("canvasSize"),
+        orientPortrait: document.getElementById("orientPortrait"),
+        orientLandscape: document.getElementById("orientLandscape"),
+        edgeWrap: document.getElementById("edgeWrap"),
+        edgeFloat: document.getElementById("edgeFloat"),
+        cropOffset: document.getElementById("cropOffset"),
+        cropOffsetVal: document.getElementById("cropOffsetVal"),
+        canvas: document.getElementById("previewCanvas"),
+        legendFold: document.getElementById("legendFold"),
+        outGrade: document.getElementById("outGrade"),
+        outPixels: document.getElementById("outPixels"),
+        outCropLoss: document.getElementById("outCropLoss"),
+        outBestSize: document.getElementById("outBestSize"),
+        outWrapImpact: document.getElementById("outWrapImpact"),
+        outWrapSub: document.getElementById("outWrapSub"),
+        outPrice: document.getElementById("outPrice"),
+        diagBanner: document.getElementById("diagBanner"),
+        diagTitle: document.getElementById("diagTitle"),
+        diagBody: document.getElementById("diagBody"),
+        specSource: document.getElementById("specSource"),
+        specCanvas: document.getElementById("specCanvas"),
+        specEdge: document.getElementById("specEdge"),
+        ctaLead: document.getElementById("ctaLead"),
+        ctaPrimary: document.getElementById("ctaPrimary")
+      };
+
+      function buildSyntheticDemo(kind) {
+        var off = document.createElement("canvas");
+        if (kind === "portrait") {
+          off.width = 900;
+          off.height = 1200;
+          state.origW = 1800;
+          state.origH = 2400;
+          state.sourceName = "Demo Smartphone Portrait (1800×2400 px, 3:4)";
+          state.orient = "portrait";
+          els.subjectType.value = "portrait";
+        } else if (kind === "pet") {
+          off.width = 1200;
+          off.height = 800;
+          state.origW = 2400;
+          state.origH = 1600;
+          state.sourceName = "Demo DSLR Pet Photo (2400×1600 px, 3:2)";
+          state.orient = "landscape";
+          els.subjectType.value = "pet";
+        } else {
+          off.width = 1280;
+          off.height = 720;
+          state.origW = 1920;
+          state.origH = 1080;
+          state.sourceName = "Demo House Landscape (1920×1080 px, 16:9)";
+          state.orient = "landscape";
+          els.subjectType.value = "house";
+        }
+
+        var ctx = off.getContext("2d");
+        var w = off.width;
+        var h = off.height;
+
+        // Warm editorial painted backdrop
+        var grad = ctx.createLinearGradient(0, 0, w, h);
+        if (kind === "portrait") {
+          grad.addColorStop(0, "#E7DFD3");
+          grad.addColorStop(1, "#C5B7A3");
+        } else if (kind === "pet") {
+          grad.addColorStop(0, "#DCE3D5");
+          grad.addColorStop(1, "#A8B59B");
+        } else {
+          grad.addColorStop(0, "#D7E1E6");
+          grad.addColorStop(0.6, "#EAE4D8");
+          grad.addColorStop(1, "#B8A98E");
+        }
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, w, h);
+
+        // Subtle brushwork texture bands
+        ctx.fillStyle = "rgba(255,255,255,0.14)";
+        for (var i = 0; i < 18; i++) {
+          ctx.fillRect((i * 83) % w, (i * 67) % h, w * 0.28, 18);
+        }
+
+        if (kind === "portrait") {
+          // Classical bust silhouette for framing test
+          ctx.fillStyle = "#5B4A3A";
+          ctx.beginPath();
+          ctx.ellipse(w * 0.5, h * 0.94, w * 0.34, h * 0.28, 0, Math.PI, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = "#D2B295";
+          ctx.beginPath();
+          ctx.ellipse(w * 0.5, h * 0.43, w * 0.17, h * 0.15, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = "#3E3126";
+          ctx.beginPath();
+          ctx.arc(w * 0.5, h * 0.37, w * 0.175, Math.PI * 1.05, Math.PI * 1.95);
+          ctx.fill();
+          ctx.fillStyle = "#6E563B";
+          ctx.font = "600 28px Georgia, serif";
+          ctx.textAlign = "center";
+          ctx.fillText("Sample Portrait Subject", w * 0.5, h * 0.14);
+        } else if (kind === "pet") {
+          // Warm retriever silhouette + ears close to upper-middle
+          ctx.fillStyle = "#A97A4A";
+          ctx.beginPath();
+          ctx.ellipse(w * 0.5, h * 0.85, w * 0.24, h * 0.28, 0, Math.PI, Math.PI * 2);
+          ctx.fill();
+          ctx.beginPath();
+          ctx.ellipse(w * 0.5, h * 0.44, w * 0.15, h * 0.19, 0, 0, Math.PI * 2);
+          ctx.fill();
+          // Floppy ears
+          ctx.fillStyle = "#8B6037";
+          ctx.beginPath();
+          ctx.ellipse(w * 0.35, h * 0.46, w * 0.06, h * 0.14, 0.2, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.beginPath();
+          ctx.ellipse(w * 0.65, h * 0.46, w * 0.06, h * 0.14, -0.2, 0, Math.PI * 2);
+          ctx.fill();
+          // Eyes & nose
+          ctx.fillStyle = "#2A211B";
+          ctx.beginPath();
+          ctx.arc(w * 0.45, h * 0.41, 10, 0, Math.PI * 2);
+          ctx.arc(w * 0.55, h * 0.41, 10, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.beginPath();
+          ctx.ellipse(w * 0.5, h * 0.50, 18, 12, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = "#3E4B37";
+          ctx.font = "600 28px Georgia, serif";
+          ctx.textAlign = "center";
+          ctx.fillText("Sample Pet Portrait (3:2)", w * 0.5, h * 0.14);
+        } else {
+          // Classic gabled house with wide porch (tests horizontal crop & roofline bleed!)
+          ctx.fillStyle = "#6F8062";
+          ctx.fillRect(0, h * 0.72, w, h * 0.28);
+          ctx.fillStyle = "#F5F2EC";
+          ctx.fillRect(w * 0.16, h * 0.42, w * 0.68, h * 0.32);
+          ctx.fillStyle = "#5B4A3A";
+          ctx.beginPath();
+          ctx.moveTo(w * 0.11, h * 0.43);
+          ctx.lineTo(w * 0.50, h * 0.17);
+          ctx.lineTo(w * 0.89, h * 0.43);
+          ctx.closePath();
+          ctx.fill();
+          ctx.fillStyle = "#8C6F52";
+          ctx.fillRect(w * 0.45, h * 0.53, w * 0.10, h * 0.21);
+          ctx.fillStyle = "#B8C7D1";
+          ctx.fillRect(w * 0.24, h * 0.50, w * 0.12, h * 0.12);
+          ctx.fillRect(w * 0.64, h * 0.50, w * 0.12, h * 0.12);
+          ctx.fillStyle = "#2E3A40";
+          ctx.font = "600 26px Georgia, serif";
+          ctx.textAlign = "center";
+          ctx.fillText("Sample Architectural Home (16:9)", w * 0.5, h * 0.10);
+        }
+
+        state.img = off;
+        syncOrientButtons();
+        render();
+      }
+
+      function syncOrientButtons() {
+        els.orientPortrait.classList.toggle("active", state.orient === "portrait");
+        els.orientLandscape.classList.toggle("active", state.orient === "landscape");
+      }
+
+      function syncEdgeButtons() {
+        els.edgeWrap.classList.toggle("active", state.edge === "wrap");
+        els.edgeFloat.classList.toggle("active", state.edge === "float");
+        els.legendFold.style.display = state.edge === "wrap" ? "inline" : "none";
+      }
+
+      function bestCanvasMatch(srcRatio) {
+        var r = srcRatio > 1 ? (1 / srcRatio) : srcRatio;
+        var diff45 = Math.abs(r - 0.8);
+        var diff34 = Math.abs(r - 0.75);
+        var diff23 = Math.abs(r - 0.667);
+        if (diff34 <= diff45 && diff34 <= diff23) {
+          return "30×40 in or 36×48 in (3:4 native match)";
+        }
+        if (diff23 <= diff45 && diff23 <= diff34) {
+          return "24×36 in or 40×60 in (2:3 native match)";
+        }
+        return "16×20 in (4:5 native match)";
+      }
+
+      function render() {
+        if (!state.img) { return; }
+
+        var sz = SIZES[els.canvasSize.value] || SIZES["30x40"];
+        var targetW = state.orient === "portrait" ? sz.w : sz.h;
+        var targetH = state.orient === "portrait" ? sz.h : sz.w;
+        var targetRatio = targetW / targetH;
+
+        var imgW = state.img.width;
+        var imgH = state.img.height;
+        var srcRatio = state.origW / state.origH;
+
+        // Compute cover crop in source image coordinates
+        var sx = 0, sy = 0, sw = imgW, sh = imgH;
+        var cropAxis = "none";
+        if (srcRatio > targetRatio + 0.005) {
+          sw = imgH * targetRatio;
+          var maxShiftX = imgW - sw;
+          sx = (maxShiftX / 2) + (state.offset / 100) * (maxShiftX / 2);
+          cropAxis = "horizontal";
+        } else if (srcRatio < targetRatio - 0.005) {
+          sh = imgW / targetRatio;
+          var maxShiftY = imgH - sh;
+          sy = (maxShiftY / 2) + (state.offset / 100) * (maxShiftY / 2);
+          cropAxis = "vertical";
+        }
+
+        var cropKeptRatio = (sw * sh) / (imgW * imgH);
+        var cropLossPct = Math.max(0, Math.round((1 - cropKeptRatio) * 100));
+
+        // Update canvas pixel dimensions preserving aspect ratio
+        var maxDrawW = 520;
+        var maxDrawH = 420;
+        var drawW, drawH;
+        if (targetRatio >= maxDrawW / maxDrawH) {
+          drawW = maxDrawW;
+          drawH = Math.round(maxDrawW / targetRatio);
+        } else {
+          drawH = maxDrawH;
+          drawW = Math.round(maxDrawH * targetRatio);
+        }
+
+        var framePad = state.edge === "float" ? 14 : 0;
+        els.canvas.width = drawW + framePad * 2;
+        els.canvas.height = drawH + framePad * 2;
+        var ctx = els.canvas.getContext("2d");
+
+        ctx.clearRect(0, 0, els.canvas.width, els.canvas.height);
+
+        if (state.edge === "float") {
+          // Draw warm natural oak floating frame + shadow gap
+          ctx.fillStyle = "#8C6F52";
+          ctx.fillRect(0, 0, els.canvas.width, els.canvas.height);
+          ctx.fillStyle = "#1E1D1B";
+          ctx.fillRect(9, 9, els.canvas.width - 18, els.canvas.height - 18);
+        }
+
+        ctx.drawImage(state.img, sx, sy, sw, sh, framePad, framePad, drawW, drawH);
+
+        // Draw 1.5-inch gallery wrap danger zone
+        var wrapFacePct = 100;
+        if (state.edge === "wrap") {
+          var bleedPxX = (1.5 / targetW) * drawW;
+          var bleedPxY = (1.5 / targetH) * drawH;
+          wrapFacePct = Math.round(((targetW - 3) * (targetH - 3)) / (targetW * targetH) * 1000) / 10;
+
+          ctx.fillStyle = "rgba(140, 42, 30, 0.26)";
+          ctx.fillRect(0, 0, drawW, bleedPxY);
+          ctx.fillRect(0, drawH - bleedPxY, drawW, bleedPxY);
+          ctx.fillRect(0, bleedPxY, bleedPxX, drawH - bleedPxY * 2);
+          ctx.fillRect(drawW - bleedPxX, bleedPxY, bleedPxX, drawH - bleedPxY * 2);
+
+          ctx.strokeStyle = "#8C2A1E";
+          ctx.lineWidth = 1.5;
+          ctx.setLineDash([6, 4]);
+          ctx.strokeRect(bleedPxX, bleedPxY, drawW - bleedPxX * 2, drawH - bleedPxY * 2);
+          ctx.setLineDash([]);
+
+          ctx.fillStyle = "#FFFFFF";
+          ctx.font = "600 12px -apple-system, BlinkMacSystemFont, sans-serif";
+          ctx.textAlign = "left";
+          ctx.fillText("1.5 in side wrap fold zone", bleedPxX + 8, bleedPxY + 18);
+        }
+
+        // Crop slider label
+        els.cropOffset.disabled = (cropAxis === "none");
+        if (cropAxis === "none") {
+          els.cropOffsetVal.textContent = "Exact Ratio Match (0% crop)";
+        } else {
+          els.cropOffsetVal.textContent = (cropAxis === "horizontal" ? "Horizontal pan " : "Vertical pan ") + state.offset + "%";
+        }
+
+        // Resolution grading for hand-painted oil reference
+        var effectiveCropW = Math.round(state.origW * (sw / imgW));
+        var effectiveCropH = Math.round(state.origH * (sh / imgH));
+        var shortEdgePx = Math.min(effectiveCropW, effectiveCropH);
+        var mp = ((state.origW * state.origH) / 1000000).toFixed(1);
+        var ppi = Math.round(Math.min(effectiveCropW / targetW, effectiveCropH / targetH));
+
+        var grade = "IDEAL";
+        var bannerClass = "ok";
+        var diagTitle = "Excellent reference detail for hand-painted oil brushwork";
+        var diagBody = "Your cropped photo provides " + effectiveCropW + " × " + effectiveCropH + " px (~" + ppi + " PPI at " + targetW + "×" + targetH + " in), giving our studio painters plenty of facial, texture, and lighting clarity.";
+
+        if (shortEdgePx < sz.minPx) {
+          grade = "LOW RES";
+          bannerClass = "danger";
+          diagTitle = "Low reference resolution for " + targetW + "×" + targetH + " in — consider 16×20 in or a companion close-up";
+          diagBody = "After cropping, the short edge is " + shortEdgePx + " px (recommended >= " + sz.minPx + " px for " + targetW + "×" + targetH + " in). Hand-painted oils forgive soft backgrounds, but sending 1–2 extra facial close-ups ensures sharp likeness.";
+        } else if (shortEdgePx < sz.idealPx) {
+          grade = "GOOD";
+          bannerClass = "warn";
+          diagTitle = "Good reference detail for studio oil painting (" + shortEdgePx + " px short edge)";
+          diagBody = "Painters do not need 300 DPI inkjet files. As long as eyes and key features are cleanly lit and in focus, " + targetW + "×" + targetH + " in will paint naturally with rich brushwork.";
+        }
+
+        if (state.edge === "wrap" && wrapFacePct < 78) {
+          if (bannerClass === "ok") { bannerClass = "warn"; }
+          diagBody += " Note: Folding a 1.5 in gallery wrap around a " + targetW + "×" + targetH + " in stretcher absorbs " + (100 - wrapFacePct).toFixed(1) + "% of the perimeter—switch to a Solid Wood Floating Frame or painted background edges if faces/ears sit near the border.";
+        }
+
+        els.outGrade.textContent = grade;
+        els.outPixels.textContent = effectiveCropW + " × " + effectiveCropH + " px cropped (" + mp + " MP orig)";
+        els.outCropLoss.textContent = cropLossPct + "% trimmed";
+        els.outBestSize.textContent = cropLossPct <= 4 ? "Clean proportion fit!" : ("Zero-waste match: " + bestCanvasMatch(srcRatio));
+
+        if (state.edge === "wrap") {
+          els.outWrapImpact.textContent = (100 - wrapFacePct).toFixed(1) + "% folded";
+          els.outWrapSub.textContent = wrapFacePct.toFixed(1) + "% stays on visible front face (1.5 in sides)";
+        } else {
+          els.outWrapImpact.textContent = "0% edge loss";
+          els.outWrapSub.textContent = "100% of photo remains visible inside solid wood floating frame";
+        }
+
+        els.outPrice.textContent = "From $" + sz.startUsd.toLocaleString();
+        els.diagBanner.className = "alert " + bannerClass;
+        els.diagTitle.textContent = diagTitle;
+        els.diagBody.textContent = diagBody;
+
+        els.specSource.textContent = state.sourceName + " (" + state.origW + " × " + state.origH + " px)";
+        els.specCanvas.textContent = targetW + " × " + targetH + " in (" + Math.round(targetW * 2.54) + " × " + Math.round(targetH * 2.54) + " cm) · Ratio " + (state.orient === "portrait" ? sz.ratioLabel : sz.ratioLabel.split(":").reverse().join(":"));
+        els.specEdge.textContent = state.edge === "float"
+          ? "Solid Wood Floating Frame (preserves 100% front composition; zero edge fold)"
+          : ("1.5 in Gallery Wrap — keep ears, eyes, paws, and gables inside dashed safe box, or request painted solid/extended edges");
+
+        var route = SUBJECT_ROUTES[els.subjectType.value] || SUBJECT_ROUTES.portrait;
+        els.ctaPrimary.href = route.url;
+        els.ctaPrimary.textContent = route.cta + " (" + targetW + "×" + targetH + " in · From $" + sz.startUsd.toLocaleString() + ") \u2192";
+        els.ctaLead.textContent = "Hand-painted " + targetW + "×" + targetH + " in oil on archival cotton canvas (" + sz.complex + " for multi-subject / complex backgrounds), daylight proof approved before crated DDP delivery:";
+      }
+
+      function handleFile(file) {
+        if (!file || !file.type.startsWith("image/")) { return; }
+        var reader = new FileReader();
+        reader.onload = function (ev) {
+          var img = new Image();
+          img.onload = function () {
+            state.img = img;
+            state.origW = img.naturalWidth || img.width;
+            state.origH = img.naturalHeight || img.height;
+            state.sourceName = file.name;
+            state.orient = state.origW >= state.origH ? "landscape" : "portrait";
+            state.offset = 0;
+            els.cropOffset.value = "0";
+            document.querySelectorAll(".demo-row button").forEach(function (b) { b.classList.remove("active"); });
+            syncOrientButtons();
+            render();
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      }
+
+      els.fileInput.addEventListener("change", function (e) {
+        if (e.target.files && e.target.files[0]) {
+          handleFile(e.target.files[0]);
+        }
+      });
+
+      ["dragenter", "dragover"].forEach(function (evName) {
+        els.dropzone.addEventListener(evName, function (e) {
+          e.preventDefault();
+          els.dropzone.classList.add("dragover");
+        });
+      });
+      ["dragleave", "drop"].forEach(function (evName) {
+        els.dropzone.addEventListener(evName, function (e) {
+          e.preventDefault();
+          els.dropzone.classList.remove("dragover");
+        });
+      });
+      els.dropzone.addEventListener("drop", function (e) {
+        if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) {
+          handleFile(e.dataTransfer.files[0]);
+        }
+      });
+
+      document.querySelectorAll(".demo-row button").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          document.querySelectorAll(".demo-row button").forEach(function (b) { b.classList.remove("active"); });
+          btn.classList.add("active");
+          state.offset = 0;
+          els.cropOffset.value = "0";
+          buildSyntheticDemo(btn.getAttribute("data-demo"));
+        });
+      });
+
+      els.orientPortrait.addEventListener("click", function () {
+        state.orient = "portrait";
+        state.offset = 0;
+        els.cropOffset.value = "0";
+        syncOrientButtons();
+        render();
+      });
+
+      els.orientLandscape.addEventListener("click", function () {
+        state.orient = "landscape";
+        state.offset = 0;
+        els.cropOffset.value = "0";
+        syncOrientButtons();
+        render();
+      });
+
+      els.edgeWrap.addEventListener("click", function () {
+        state.edge = "wrap";
+        syncEdgeButtons();
+        render();
+      });
+
+      els.edgeFloat.addEventListener("click", function () {
+        state.edge = "float";
+        syncEdgeButtons();
+        render();
+      });
+
+      els.canvasSize.addEventListener("change", function () {
+        state.offset = 0;
+        els.cropOffset.value = "0";
+        render();
+      });
+      els.subjectType.addEventListener("change", render);
+      els.cropOffset.addEventListener("input", function () {
+        state.offset = parseInt(els.cropOffset.value, 10) || 0;
+        render();
+      });
+
+      syncEdgeButtons();
+      buildSyntheticDemo("portrait");
+    })();
+  </script>
+</body>
+</html>

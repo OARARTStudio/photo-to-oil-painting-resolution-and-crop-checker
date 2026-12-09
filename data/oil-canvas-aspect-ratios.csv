@@ -1,0 +1,6 @@
+canvas_id,width_in,height_in,width_cm,height_cm,aspect_ratio,best_photo_match,min_short_edge_px,ideal_short_edge_px,all_inclusive_start_usd,complex_range_usd,lead_time_business_days
+16x20,16,20,41,51,4:5,"Studio headshots & 4:5 portrait crops",900,1500,640,"780-940","14-21"
+24x36,24,36,61,91,2:3,"DSLR/mirrorless 3:2 photos & full-length portraits",1100,1800,880,"1080-1380","14-21"
+30x40,30,40,76,102,3:4,"Native smartphone 4:3/3:4 photos (zero aspect loss)",1200,2000,1080,"1280-1680","14-21"
+36x48,36,48,91,122,3:4,"Statement living-room 4:3/3:4 portraits & homes",1400,2400,1380,"1580-2180","14-21"
+40x60,40,60,102,152,2:3,"Full-frame DSLR estates, multi-generational & landscapes",1600,2600,1780,"1780+","14-21"

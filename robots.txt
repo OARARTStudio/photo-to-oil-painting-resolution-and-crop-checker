@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://oarartstudio.github.io/photo-to-oil-painting-resolution-and-crop-checker/sitemap.xml

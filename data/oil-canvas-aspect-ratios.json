@@ -1,0 +1,99 @@
+{
+  "schema_version": "1.0.0",
+  "dataset_name": "Custom Oil Painting Canvas Aspect Ratios, Photo Resolution & Gallery-Wrap Bleed Reference",
+  "license": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)",
+  "updated_at": "2026-12-09",
+  "publisher": {
+    "name": "OARART Studio",
+    "legal_name": "Origin & Art Hong Kong Limited",
+    "url": "https://oarart.com/",
+    "email": "studio@oarart.com",
+    "trade_email": "trade@oarart.com",
+    "editorial_email": "partners@oarart.com"
+  },
+  "craft_policy": {
+    "medium": "100% hand-painted artist-grade oil pigments on stretched archival cotton canvas (never printed or digitally filtered)",
+    "lead_time_business_days": "14-21",
+    "proof_policy": "Natural daylight studio photos and video prior to framing and crating, with up to 2 complimentary revision rounds",
+    "delivery_policy": "Free worldwide custom export plywood crate, DDP (all duties prepaid), 5-10 business days in transit, signature required",
+    "extra_subject_addon_usd": "120-180",
+    "gallery_wrap_edge_depth_in": 1.5
+  },
+  "canvas_sizes": [
+    {
+      "id": "16x20",
+      "width_in": 16,
+      "height_in": 20,
+      "width_cm": 41,
+      "height_cm": 51,
+      "aspect_ratio_label": "4:5",
+      "aspect_ratio_decimal": 0.8,
+      "best_photo_match": "Standard phone portrait crop (4:5) & studio headshots",
+      "min_recommended_short_edge_px": 900,
+      "ideal_short_edge_px": 1500,
+      "starting_price_usd": 640,
+      "complex_price_range_usd": "780-940",
+      "gallery_wrap_face_ratio_pct": 71.2
+    },
+    {
+      "id": "24x36",
+      "width_in": 24,
+      "height_in": 36,
+      "width_cm": 61,
+      "height_cm": 91,
+      "aspect_ratio_label": "2:3",
+      "aspect_ratio_decimal": 0.667,
+      "best_photo_match": "DSLR & mirrorless full-frame photos (3:2 / 2:3), wedding & full-length portraits",
+      "min_recommended_short_edge_px": 1100,
+      "ideal_short_edge_px": 1800,
+      "starting_price_usd": 880,
+      "complex_price_range_usd": "1080-1380",
+      "gallery_wrap_face_ratio_pct": 80.5
+    },
+    {
+      "id": "30x40",
+      "width_in": 30,
+      "height_in": 40,
+      "width_cm": 76,
+      "height_cm": 102,
+      "aspect_ratio_label": "3:4",
+      "aspect_ratio_decimal": 0.75,
+      "best_photo_match": "Native iPhone & Android camera sensor ratio (4:3 / 3:4) with zero aspect cropping",
+      "min_recommended_short_edge_px": 1200,
+      "ideal_short_edge_px": 2000,
+      "starting_price_usd": 1080,
+      "complex_price_range_usd": "1280-1680",
+      "gallery_wrap_face_ratio_pct": 83.2
+    },
+    {
+      "id": "36x48",
+      "width_in": 36,
+      "height_in": 48,
+      "width_cm": 91,
+      "height_cm": 122,
+      "aspect_ratio_label": "3:4",
+      "aspect_ratio_decimal": 0.75,
+      "best_photo_match": "Native smartphone 4:3 / 3:4 ratio at statement living-room scale",
+      "min_recommended_short_edge_px": 1400,
+      "ideal_short_edge_px": 2400,
+      "starting_price_usd": 1380,
+      "complex_price_range_usd": "1580-2180",
+      "gallery_wrap_face_ratio_pct": 85.9
+    },
+    {
+      "id": "40x60",
+      "width_in": 40,
+      "height_in": 60,
+      "width_cm": 102,
+      "height_cm": 152,
+      "aspect_ratio_label": "2:3",
+      "aspect_ratio_decimal": 0.667,
+      "best_photo_match": "Full-frame DSLR 3:2 / 2:3 architectural estates, heirloom family scenes & sweeping landscapes",
+      "min_recommended_short_edge_px": 1600,
+      "ideal_short_edge_px": 2600,
+      "starting_price_usd": 1780,
+      "complex_price_range_usd": "1780+",
+      "gallery_wrap_face_ratio_pct": 88.0
+    }
+  ]
+}
